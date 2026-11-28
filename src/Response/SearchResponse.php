@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mezinn\ElasticsearchQueryBuilder\Response;
 
 use Mezinn\ElasticsearchQueryBuilder\Exception\UnexpectedResponseException;
+use Mezinn\ElasticsearchQueryBuilder\Response\Aggregation\AggregationResults;
 
 /**
  * The decoded body of a search response, read strictly: a value of an unexpected type fails
@@ -18,6 +19,7 @@ final readonly class SearchResponse
         public int $took,
         public bool $timedOut,
         public Hits $hits,
+        public AggregationResults $aggregations,
     ) {}
 
     /**
@@ -33,6 +35,7 @@ final readonly class SearchResponse
             $body->int('took'),
             $body->bool('timed_out'),
             Hits::fromJson($body->object('hits')),
+            AggregationResults::fromJson($body->optionalObject('aggregations')),
         );
     }
 }
