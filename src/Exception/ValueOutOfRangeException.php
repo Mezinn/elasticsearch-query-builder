@@ -18,6 +18,11 @@ final class ValueOutOfRangeException extends InvalidArgumentException implements
         return new self(sprintf('The %s must be positive, got %s.', $option, $value));
     }
 
+    public static function notGreaterThan(string $option, int|float $value, int|float $limit): self
+    {
+        return new self(sprintf('The %s must be greater than %s, got %s.', $option, $limit, $value));
+    }
+
     public static function notBetween(string $option, int|float $value, int|float $minimum, int|float $maximum): self
     {
         return new self(sprintf('The %s must be between %s and %s, got %s.', $option, $minimum, $maximum, $value));
