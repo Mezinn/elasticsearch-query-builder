@@ -17,4 +17,14 @@ final class InvalidNameException extends InvalidArgumentException implements Exc
     {
         return new self(sprintf('The script parameter name "%s" is not valid: it must be a non-empty string.', $name));
     }
+
+    public static function aggregation(string $name): self
+    {
+        return new self(sprintf('The aggregation name "%s" is not valid: it must not be empty or contain "[", "]" or ">".', $name));
+    }
+
+    public static function bucket(string $key): self
+    {
+        return new self(sprintf('The bucket key "%s" is not valid: it must be a non-empty string.', $key));
+    }
 }
