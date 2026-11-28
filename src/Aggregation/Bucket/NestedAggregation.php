@@ -30,6 +30,11 @@ final readonly class NestedAggregation implements BucketAggregation
         return new self($this->path, $aggregations);
     }
 
+    public function aggregations(): Aggregations
+    {
+        return $this->aggregations;
+    }
+
     /**
      * @return array{nested: array{path: non-empty-string}, aggs?: non-empty-array<non-empty-string, array<string, mixed>>}
      */

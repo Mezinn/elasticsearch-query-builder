@@ -74,6 +74,11 @@ final readonly class TermsAggregation implements BucketAggregation
         return new self($this->field, $this->size, $this->minDocCount, $this->order, $this->missing, $aggregations);
     }
 
+    public function aggregations(): Aggregations
+    {
+        return $this->aggregations;
+    }
+
     /**
      * @return array{terms: array{field: non-empty-string, size?: int, min_doc_count?: int, order?: non-empty-list<array<string, mixed>>, missing?: int|float|string|bool}, aggs?: non-empty-array<non-empty-string, array<string, mixed>>}
      */

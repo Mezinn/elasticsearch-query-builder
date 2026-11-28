@@ -60,6 +60,11 @@ final readonly class RangeAggregation implements BucketAggregation
         return new self($this->field, $this->ranges, $this->keyed, $aggregations);
     }
 
+    public function aggregations(): Aggregations
+    {
+        return $this->aggregations;
+    }
+
     /**
      * @return array{range: array{field: non-empty-string, ranges: non-empty-list<array<string, mixed>>, keyed?: bool}, aggs?: non-empty-array<non-empty-string, array<string, mixed>>}
      */

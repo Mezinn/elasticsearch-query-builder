@@ -74,3 +74,9 @@ it('returns at least one bucket', function (): void {
 it('rejects a negative minimum document count', function (): void {
     new TermsAggregation(new Field('brand'), minDocCount: -1);
 })->throws(ValueOutOfRangeException::class);
+
+it('exposes its sub-aggregations', function (): void {
+    $aggregations = new Aggregations(['average_price' => new AvgAggregation(new Field('price'))]);
+
+    expect((new TermsAggregation(new Field('brand'), aggregations: $aggregations))->aggregations())->toBe($aggregations);
+});

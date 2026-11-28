@@ -92,6 +92,11 @@ final readonly class HistogramAggregation implements BucketAggregation
         return new self($this->field, $this->interval, $this->offset, $this->minDocCount, $this->order, $this->keyed, $this->missing, $aggregations);
     }
 
+    public function aggregations(): Aggregations
+    {
+        return $this->aggregations;
+    }
+
     /**
      * @return array{histogram: array{field: non-empty-string, interval: float, offset?: float, min_doc_count?: int, order?: non-empty-list<array<string, mixed>>, keyed?: bool, missing?: float}, aggs?: non-empty-array<non-empty-string, array<string, mixed>>}
      */

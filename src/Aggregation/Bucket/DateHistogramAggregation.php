@@ -88,6 +88,11 @@ final readonly class DateHistogramAggregation implements BucketAggregation
         return new self($this->field, $this->interval, $this->format, $this->timeZone, $this->minDocCount, $this->order, $this->keyed, $aggregations);
     }
 
+    public function aggregations(): Aggregations
+    {
+        return $this->aggregations;
+    }
+
     /**
      * @return array{date_histogram: array{field: non-empty-string, calendar_interval?: value-of<CalendarInterval>, fixed_interval?: non-empty-string, format?: string, time_zone?: string, min_doc_count?: int, order?: non-empty-list<array<string, mixed>>, keyed?: bool}, aggs?: non-empty-array<non-empty-string, array<string, mixed>>}
      */

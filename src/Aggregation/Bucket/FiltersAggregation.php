@@ -72,6 +72,11 @@ final readonly class FiltersAggregation implements BucketAggregation
         return new self($this->filters, $this->otherBucketKey, $aggregations);
     }
 
+    public function aggregations(): Aggregations
+    {
+        return $this->aggregations;
+    }
+
     /**
      * @return array{filters: array{filters: non-empty-array<non-empty-string, array<string, mixed>>, other_bucket_key?: string}, aggs?: non-empty-array<non-empty-string, array<string, mixed>>}
      */

@@ -14,5 +14,7 @@ use Mezinn\ElasticsearchQueryBuilder\Aggregation\Aggregations;
  */
 interface BucketAggregation extends Aggregation
 {
+    public function aggregations(): Aggregations;
+
     public function withAggregations(Aggregations $aggregations): self;
 }
