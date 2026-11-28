@@ -20,6 +20,7 @@
         "php": "^8.3"
     },
     "require-dev": {
+        "ext-curl": "*",
         "laravel/pint": "^1.25",
         "pestphp/pest": "^4.0",
         "phpstan/phpstan": "^2.1",
@@ -47,7 +48,10 @@
             "phpstan analyse --no-progress --memory-limit=1G"
         ],
         "test": [
-            "pest"
+            "pest --testsuite=Unit,Architecture"
+        ],
+        "test:integration": [
+            "pest --testsuite=Integration"
         ],
         "check": [
             "@lint",
