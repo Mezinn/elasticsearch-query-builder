@@ -27,4 +27,9 @@ final class InvalidNameException extends InvalidArgumentException implements Exc
     {
         return new self(sprintf('The bucket key "%s" is not valid: it must be a non-empty string.', $key));
     }
+
+    public static function suggester(string $name): self
+    {
+        return new self(sprintf('The suggester name "%s" is not valid: it must be a non-empty string.', $name));
+    }
 }
