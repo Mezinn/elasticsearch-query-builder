@@ -49,13 +49,22 @@ $contractOf = static fn(ReflectionClass $class): ?string => match (true) {
 
 $isCollection = static fn(ReflectionClass $class): bool => $class->hasMethod('with') && $class->hasMethod('without');
 
+/*
+ * PHP 8.5 reports a "self" return type by the name of the class; earlier versions report "self".
+ */
+$returnsSelf = static fn(ReflectionClass $class, string $method): bool => in_array(
+    (string) $class->getMethod($method)->getReturnType(),
+    ['self', $class->getName()],
+    true,
+);
+
 $hasPublicConstructor = static fn(ReflectionClass $class): bool => $class->getConstructor()?->isPublic() ?? false;
 
 it('implements what its name promises', function (ReflectionClass $class) use ($contractOf): void {
     expect($class->implementsInterface((string) $contractOf($class)))->toBeTrue();
 })->with(static fn(): array => $classes(static fn(ReflectionClass $class): bool => $contractOf($class) !== null));
 
-it('copies a node with any constructor argument changed', function (ReflectionClass $class): void {
+it('copies a node with any constructor argument changed', function (ReflectionClass $class) use ($returnsSelf): void {
     foreach ($class->getConstructor()?->getParameters() ?? [] as $parameter) {
         $method = 'with' . ucfirst($parameter->getName());
 
@@ -66,15 +75,15 @@ it('copies a node with any constructor argument changed', function (ReflectionCl
         expect($copy->isPublic())->toBeTrue()
             ->and($copy->getNumberOfParameters())->toBe(1)
             ->and((string) $copy->getParameters()[0]->getType())->toBe((string) $parameter->getType())
-            ->and((string) $copy->getReturnType())->toBe('self');
+            ->and($returnsSelf($class, $method))->toBeTrue(sprintf('%s::%s() should return self', $class->getName(), $method));
     }
 })->with(static fn(): array => $classes(static fn(ReflectionClass $class): bool => $class->implementsInterface(Node::class)
     && $hasPublicConstructor($class)
     && !$isCollection($class)));
 
-it('copies a collection with an entry added or removed', function (ReflectionClass $class): void {
-    expect((string) $class->getMethod('with')->getReturnType())->toBe('self')
-        ->and((string) $class->getMethod('without')->getReturnType())->toBe('self');
+it('copies a collection with an entry added or removed', function (ReflectionClass $class) use ($returnsSelf): void {
+    expect($returnsSelf($class, 'with'))->toBeTrue()
+        ->and($returnsSelf($class, 'without'))->toBeTrue();
 })->with(static fn(): array => $classes($isCollection));
 
 it('keeps the state of a node private, but for the key it is listed under', function (ReflectionClass $class): void {
