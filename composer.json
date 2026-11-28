@@ -20,7 +20,8 @@
         "php": "^8.3"
     },
     "require-dev": {
-        "laravel/pint": "^1.25"
+        "laravel/pint": "^1.25",
+        "pestphp/pest": "^4.0"
     },
     "autoload": {
         "psr-4": {
@@ -39,15 +40,22 @@
         "fix": [
             "pint"
         ],
+        "test": [
+            "pest"
+        ],
         "check": [
-            "@lint"
+            "@lint",
+            "@test"
         ]
     },
     "config": {
         "platform": {
             "php": "8.3.0"
         },
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
     },
     "minimum-stability": "stable",
     "prefer-stable": true
