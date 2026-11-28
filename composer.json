@@ -1,0 +1,40 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "mezinn/elasticsearch-query-builder",
+    "description": "Strictly typed builder for the Elasticsearch 8 search DSL: one immutable class per clause, enums for options, fluent builders on top.",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "elasticsearch",
+        "query",
+        "dsl",
+        "query-builder",
+        "search"
+    ],
+    "authors": [
+        {
+            "name": "Danyil Mezin"
+        }
+    ],
+    "require": {
+        "php": "^8.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mezinn\\ElasticsearchQueryBuilder\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Mezinn\\ElasticsearchQueryBuilder\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
