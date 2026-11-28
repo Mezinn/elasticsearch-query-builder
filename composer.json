@@ -19,6 +19,9 @@
     "require": {
         "php": "^8.3"
     },
+    "require-dev": {
+        "laravel/pint": "^1.25"
+    },
     "autoload": {
         "psr-4": {
             "Mezinn\\ElasticsearchQueryBuilder\\": "src/"
@@ -28,6 +31,17 @@
         "psr-4": {
             "Mezinn\\ElasticsearchQueryBuilder\\Tests\\": "tests/"
         }
+    },
+    "scripts": {
+        "lint": [
+            "pint --test"
+        ],
+        "fix": [
+            "pint"
+        ],
+        "check": [
+            "@lint"
+        ]
     },
     "config": {
         "platform": {
