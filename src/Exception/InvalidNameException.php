@@ -12,4 +12,9 @@ final class InvalidNameException extends InvalidArgumentException implements Exc
     {
         return new self(sprintf('The query name "%s" is not valid: it must not be empty or start or end with a space.', $name));
     }
+
+    public static function scriptParameter(string $name): self
+    {
+        return new self(sprintf('The script parameter name "%s" is not valid: it must be a non-empty string.', $name));
+    }
 }
